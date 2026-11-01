@@ -1,0 +1,10 @@
+import '@visuallyjs/browser-ui/css/visuallyjs.css';
+import './sankey.css';
+import { SankeyChart, newInstance } from '@visuallyjs/browser-ui';
+const root = document.querySelector<HTMLElement>('#app')!;
+root.style.position = 'relative';
+root.innerHTML = '<div class="controls-panel"><label class="pivot-label" for="pivot">Pivot:</label><select id="pivot" class="pivot-select"><option value="">No pivot</option><option value="transitMode" selected>Transit Mode</option><option value="carrier">Carrier</option></select></div><div id="chart" style="height:100vh"></div>';
+const model = newInstance();
+const chart = new SankeyChart(document.querySelector<HTMLElement>('#chart')!, { dataSource: model, pivot: 'transitMode', linkColorStrategy: 'source-target', labelProperty: 'name', labels: { padding: 5, backgroundColor: '#FFFFFF56' }, tooltipSuffix: 'TWh' } as any);
+document.querySelector<HTMLSelectElement>('#pivot')!.addEventListener('change', e => chart.pivot((e.target as HTMLSelectElement).value || null));
+model.load({ url: '/dataset.json' });
